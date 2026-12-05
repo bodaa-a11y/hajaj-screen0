@@ -1,0 +1,107 @@
+[
+  {
+    "id": "motion-01",
+    "title": "فيديو الضويحي ستايل جديد v2",
+    "path": "/assets/videos/motion-01.mp4",
+    "thumbnail": "/assets/videos/thumbnails/motion-01.jpg",
+    "duration": 102.75,
+    "order": 1,
+    "enabled": true,
+    "aspectRatio": "9:16",
+    "bytes": 11743646,
+    "audio": {
+      "enabled": true,
+      "volume": 1
+    }
+  },
+  {
+    "id": "motion-02",
+    "title": "فيديو الضويحي v3 حماسي",
+    "path": "/assets/videos/motion-02.mp4",
+    "thumbnail": "/assets/videos/thumbnails/motion-02.jpg",
+    "duration": 68.333333,
+    "order": 2,
+    "enabled": true,
+    "aspectRatio": "9:16",
+    "bytes": 17631877,
+    "audio": {
+      "enabled": true,
+      "volume": 1
+    }
+  },
+  {
+    "id": "motion-03",
+    "title": "فيديو تبي تعرف من حنا v4",
+    "path": "/assets/videos/motion-03.mp4",
+    "thumbnail": "/assets/videos/thumbnails/motion-03.jpg",
+    "duration": 81.95,
+    "order": 3,
+    "enabled": true,
+    "aspectRatio": "9:16",
+    "bytes": 13830757,
+    "audio": {
+      "enabled": true,
+      "volume": 1
+    }
+  },
+  {
+    "id": "motion-04",
+    "title": "فيديو فهد قصة الحقوق",
+    "path": "/assets/videos/motion-04.mp4",
+    "thumbnail": "/assets/videos/thumbnails/motion-04.jpg",
+    "duration": 74.458333,
+    "order": 4,
+    "enabled": true,
+    "aspectRatio": "9:16",
+    "bytes": 11781106,
+    "audio": {
+      "enabled": true,
+      "volume": 1
+    }
+  },
+  {
+    "id": "motion-05",
+    "title": "فيديو معلومة قانونية إثبات الحالة",
+    "path": "/assets/videos/motion-05.mp4",
+    "thumbnail": "/assets/videos/thumbnails/motion-05.jpg",
+    "duration": 50.477,
+    "order": 5,
+    "enabled": true,
+    "aspectRatio": "9:16",
+    "bytes": 5348846,
+    "audio": {
+      "enabled": true,
+      "volume": 1
+    }
+  },
+  {
+    "id": "motion-06",
+    "title": "فيديو نورة وريم السلفة v2",
+    "path": "/assets/videos/motion-06.mp4",
+    "thumbnail": "/assets/videos/thumbnails/motion-06.jpg",
+    "duration": 60.257,
+    "order": 6,
+    "enabled": true,
+    "aspectRatio": "9:16",
+    "bytes": 7264231,
+    "audio": {
+      "enabled": true,
+      "volume": 1
+    }
+  },
+  {
+    "id": "motion-07",
+    "title": "hajaj expropriation motion (2)",
+    "path": "/assets/videos/motion-07.mp4",
+    "thumbnail": "/assets/videos/thumbnails/motion-07.jpg",
+    "duration": 115.994,
+    "order": 7,
+    "enabled": true,
+    "aspectRatio": "9:16",
+    "bytes": 11532176,
+    "audio": {
+      "enabled": true,
+      "volume": 1
+    }
+  }
+]

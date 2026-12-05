@@ -4,6 +4,8 @@
  * الصوت الرسمي المعتمد للشاشة
  */
 
+import { startInterruptions } from './interruptions.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   // --- DOM Selectors ---
   const clockDisplay = document.getElementById('clockDisplay');
@@ -11,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const gregorianDateDisplay = document.getElementById('gregorianDateDisplay');
   
   const svcButtons = document.querySelectorAll('.svc-btn');
-  const slideMainTitle = document.getElementById('slideMainTitle');
   const slideCategoryLabel = document.getElementById('slideCategoryLabel');
   const slideTopicTitle = document.getElementById('slideTopicTitle');
   const slideBulletsList = document.getElementById('slideBulletsList');
@@ -20,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Voice Selectors
   const voiceToggleBtn = document.getElementById('voiceToggleBtn');
-  const voiceIcon = document.getElementById('voiceIcon');
+  const voiceIcon = document.querySelector('#voiceIcon use');
   const voiceText = document.getElementById('voiceText');
 
   // --- Audio State ---
@@ -28,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let receptionAudio = new Audio('assets/audio/reception-welcome.wav');
   let userInteracted = false;
   let audioReplayTimer = null;
+  let interrupted = false;
 
   // Audio Event Listeners
   receptionAudio.onplay = () => {
@@ -48,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function playWelcomeAudio() {
-    if (!isVoiceEnabled) return;
+    if (!isVoiceEnabled || interrupted) return;
     try {
       receptionAudio.currentTime = 0;
       const playPromise = receptionAudio.play();
@@ -77,17 +79,18 @@ document.addEventListener('DOMContentLoaded', () => {
       e.stopPropagation();
       userInteracted = true;
       isVoiceEnabled = !isVoiceEnabled;
+      voiceToggleBtn.setAttribute('aria-pressed', String(isVoiceEnabled));
 
       if (isVoiceEnabled) {
         voiceToggleBtn.classList.remove('muted');
         voiceToggleBtn.classList.add('active');
-        if (voiceIcon) voiceIcon.className = 'fa-solid fa-volume-high';
+        voiceIcon.setAttribute('href', 'assets/icons/display.svg#sound');
         if (voiceText) voiceText.textContent = 'الصوت الرسمي: مفعّل';
         playWelcomeAudio();
       } else {
         voiceToggleBtn.classList.add('muted');
         voiceToggleBtn.classList.remove('active');
-        if (voiceIcon) voiceIcon.className = 'fa-solid fa-volume-xmark';
+        voiceIcon.setAttribute('href', 'assets/icons/display.svg#mute');
         if (voiceText) voiceText.textContent = 'الصوت: صامت';
         stopWelcomeAudio();
       }
@@ -185,12 +188,29 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: "إدارة محافظ المديونيات:", desc: "حلول متكاملة للشركات والبنوك ومؤسسات التمويل لتحصيل الديون المتعثرة." },
         { title: "المتابعة المستمرة وإعادة الأصول:", desc: "فريق ميداني وقضائي متخصص لتتبع أموال المدينين واسترداد المستحقات." }
       ]
+    },
+    {
+      category: "علاقات العمل",
+      topic: "القضايا العمالية",
+      bullets: [
+        { title: "التمثيل في المطالبات العمالية:", desc: "تمثيل الشركات والأفراد في النزاعات العقدية والمطالبات المالية والعمالية." },
+        { title: "عقود العمل وكبار التنفيذيين:", desc: "صياغة بنود عدم المنافسة وسرية المعلومات ومكافآت الأداء وفق نظام العمل." }
+      ]
     }
   ];
 
   let currentSlide = 0;
   let autoSlideTimer = null;
-  const SLIDE_DURATION = 12000; // 12 seconds per slide rotation
+  const SLIDE_DURATION = 12000;
+  let slideDeadline = 0;
+  let remainingSlideTime = SLIDE_DURATION;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  carouselDotsContainer.replaceChildren(...showcaseSlides.map(() => {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    return dot;
+  }));
 
   // ==========================================
   // 1. Live Clock & Calendar Update
@@ -218,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
         year: 'numeric'
       });
       if (hijriDateDisplay) {
-        hijriDateDisplay.textContent = hijriFormatter.format(now) + ' هـ';
+        hijriDateDisplay.textContent = hijriFormatter.format(now);
       }
     } catch (e) {
       if (hijriDateDisplay) hijriDateDisplay.textContent = '19 جمادى الأولى 1448 هـ';
@@ -246,7 +266,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 2. Showcase Slide Switcher
   // ==========================================
-  function renderSlide(index) {
+  let serviceAnimations = [];
+
+  function renderSlide(index, animate = true) {
     if (index < 0) index = showcaseSlides.length - 1;
     if (index >= showcaseSlides.length) index = 0;
     currentSlide = index;
@@ -255,7 +277,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Update active service button
     svcButtons.forEach((btn, i) => {
-      btn.classList.toggle('active', i === index);
+      const active = i + 1 === index;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
 
     // Update Hero Card details
@@ -265,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (slideBulletsList) {
       slideBulletsList.innerHTML = data.bullets.map(b => `
         <div class="bullet-item">
-          <i class="fa-regular fa-circle-check bullet-check"></i>
+          <svg class="legal-icon bullet-check" aria-hidden="true"><use href="assets/icons/display.svg#check"></use></svg>
           <div class="bullet-text">
             <strong>${b.title}</strong> ${b.desc}
           </div>
@@ -275,6 +299,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Update Dots
     updateDots(index);
+
+    serviceAnimations.forEach(animation => animation.cancel());
+    if (animate && !reduceMotion.matches) {
+      serviceAnimations = [slideCategoryLabel, slideTopicTitle, slideBulletsList].map((element, position) =>
+        element.animate(
+          [{ opacity: 0.25, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 330, delay: position * 35, easing: 'cubic-bezier(.2,.65,.3,1)', fill: 'backwards' }
+        ));
+    }
   }
 
   function updateDots(activeIdx) {
@@ -294,48 +327,74 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSlide((currentSlide + 1) % showcaseSlides.length);
   }
 
-  function startAutoSlide() {
+  function startAutoSlide(delay = SLIDE_DURATION) {
     stopAutoSlide();
-    autoSlideTimer = setInterval(nextSlide, SLIDE_DURATION);
+    slideDeadline = performance.now() + delay;
+    autoSlideTimer = setTimeout(() => {
+      nextSlide();
+      startAutoSlide();
+    }, delay);
   }
 
   function stopAutoSlide() {
-    if (autoSlideTimer) clearInterval(autoSlideTimer);
+    clearTimeout(autoSlideTimer);
   }
 
   // Bind service buttons on click
   svcButtons.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      userInteracted = true;
-      renderSlide(idx);
+      renderSlide(idx + 1);
       startAutoSlide();
     });
   });
 
   // Duplicate ticker text for infinite marquee loop
   if (tickerScrollTrack) {
-    const clone = tickerScrollTrack.innerHTML;
-    tickerScrollTrack.innerHTML += clone;
+    const messages = [...tickerScrollTrack.children];
+    const group = document.createElement('div');
+    group.className = 'ticker-messages';
+    group.append(...messages);
+    const duplicate = group.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    tickerScrollTrack.replaceChildren(group, duplicate);
   }
 
   // Fullscreen support on key 'F'
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'f' || e.key === 'F') {
+    if (e.key === 'f' || e.key === 'F' || e.code === 'KeyF') {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else {
         document.exitFullscreen().catch(() => {});
       }
-    } else if (e.key === 'ArrowLeft') {
+    } else if (!interrupted && e.key === 'ArrowLeft') {
       nextSlide();
       startAutoSlide();
-    } else if (e.key === 'ArrowRight') {
+    } else if (!interrupted && e.key === 'ArrowRight') {
       renderSlide((currentSlide - 1 + showcaseSlides.length) % showcaseSlides.length);
       startAutoSlide();
     }
   });
 
   // Initial Slide Start
-  renderSlide(0);
+  renderSlide(0, false);
   startAutoSlide();
+
+  startInterruptions({
+    website: document.querySelector('.screen-layout'),
+    video: document.getElementById('screen-video'),
+    onInterrupt() {
+      interrupted = true;
+      remainingSlideTime = Math.max(0, slideDeadline - performance.now());
+      stopAutoSlide();
+      stopWelcomeAudio();
+    },
+    onReturn() {
+      interrupted = false;
+      startAutoSlide(remainingSlideTime);
+      if (isVoiceEnabled && userInteracted) {
+        audioReplayTimer = setTimeout(playWelcomeAudio, 150000);
+      }
+    },
+  });
 });

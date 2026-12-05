@@ -8,15 +8,8 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/logo-square-dark.png">
   
-  <!-- Fonts: Cairo & Tajawal -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refinements.css">
 </head>
 <body>
 
@@ -39,7 +32,7 @@
       <!-- 2. CENTER: Scales of justice & title -->
       <div class="header-center-emblem">
         <div class="emblem-icon">
-          <i class="fa-solid fa-scale-balanced"></i>
+          <img class="legal-icon" src="assets/icons/scales.svg" alt="" aria-hidden="true">
         </div>
         <span class="emblem-title">والقانون</span>
       </div>
@@ -47,11 +40,11 @@
       <!-- 3. LEFT: Voice Control + Clock & Hijri/Gregorian Date -->
       <div class="header-left-group">
         <!-- Voice Toggle Button -->
-        <button id="voiceToggleBtn" class="voice-toggle-btn active" title="تشغيل / كتم الصوت الناطق">
+        <button id="voiceToggleBtn" class="voice-toggle-btn active" title="تشغيل / كتم الصوت الناطق" aria-pressed="true">
           <div class="sound-wave" id="soundWave">
             <span></span><span></span><span></span>
           </div>
-          <i class="fa-solid fa-volume-high" id="voiceIcon"></i>
+          <svg class="legal-icon" id="voiceIcon" aria-hidden="true"><use href="assets/icons/display.svg#sound"></use></svg>
           <span id="voiceText">الصوت الرسمي: مفعّل</span>
         </button>
 
@@ -63,7 +56,7 @@
           </div>
           <div class="time-block">
             <span id="clockDisplay" class="clock-num">10:23:44 ص</span>
-            <i class="fa-regular fa-clock text-gold clock-icon"></i>
+            <svg class="legal-icon text-gold clock-icon" aria-hidden="true"><use href="assets/icons/display.svg#clock"></use></svg>
           </div>
         </div>
       </div>
@@ -82,11 +75,11 @@
           <!-- Top Row inside Card: Dots indicator on Left, Badge on Right -->
           <div class="card-top-bar">
             <div class="excellence-pill">
-              <i class="fa-solid fa-certificate text-gold"></i>
+              <img class="legal-icon text-gold" src="assets/icons/trust.svg" alt="" aria-hidden="true">
               <span>11 / 7 — الريادة والتميز في سلك المحاماة</span>
             </div>
 
-            <div class="carousel-dots-group" id="carouselDots">
+            <div class="carousel-dots-group" id="carouselDots" aria-hidden="true">
               <span class="dot active"></span>
               <span class="dot"></span>
               <span class="dot"></span>
@@ -104,18 +97,18 @@
           <!-- Big Title Section -->
           <div class="card-brand-headline">
             <div class="title-briefcase-icon">
-              <i class="fa-solid fa-briefcase"></i>
+              <img class="legal-icon" src="assets/icons/commercial.svg" alt="" aria-hidden="true">
             </div>
             <h2 class="hero-gold-title" id="slideMainTitle">مجتمع حجاج القانوني</h2>
           </div>
           
           <div class="sub-emblem-row">
-            <i class="fa-solid fa-scale-balanced subtle-scale"></i>
+            <img class="legal-icon subtle-scale" src="assets/icons/scales.svg" alt="" aria-hidden="true">
           </div>
 
           <!-- Specialty Label -->
           <div class="specialty-label-row">
-            <i class="fa-solid fa-book-open"></i>
+            <img class="legal-icon" src="assets/icons/advice.svg" alt="" aria-hidden="true">
             <span id="slideCategoryLabel">مجالات التخصص</span>
           </div>
 
@@ -125,28 +118,28 @@
           <!-- Bullet Points List -->
           <div class="bullet-points-list" id="slideBulletsList">
             <div class="bullet-item">
-              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <svg class="legal-icon bullet-check" aria-hidden="true"><use href="assets/icons/display.svg#check"></use></svg>
               <div class="bullet-text">
                 <strong>التمثيل القضائي والمرافعة:</strong> الترافع والدفاع أمام المحاكم التجارية والعمالية والعامة والإدارية والاستئناف.
               </div>
             </div>
 
             <div class="bullet-item">
-              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <svg class="legal-icon bullet-check" aria-hidden="true"><use href="assets/icons/display.svg#check"></use></svg>
               <div class="bullet-text">
                 <strong>خدمات التوثيق والإفراغ العقاري:</strong> إصدار الوكالات وتوثيق عقود الشركات والإفراغات فورياً بشكل مرخص.
               </div>
             </div>
 
             <div class="bullet-item">
-              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <svg class="legal-icon bullet-check" aria-hidden="true"><use href="assets/icons/display.svg#check"></use></svg>
               <div class="bullet-text">
                 <strong>تحصيل الديون والائتمان:</strong> متابعة المطالبات المالية والتنفيذ القضائي لتحصيل مستحقات الشركات والأفراد بحزم.
               </div>
             </div>
 
             <div class="bullet-item">
-              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <svg class="legal-icon bullet-check" aria-hidden="true"><use href="assets/icons/display.svg#check"></use></svg>
               <div class="bullet-text">
                 <strong>صياغة ومراجعة العقود:</strong> كتابة وتدقيق عقود الشركات والعقود المدنية والتجارية والعمالية وسد الثغرات القانونية.
               </div>
@@ -158,7 +151,7 @@
             
             <div class="stat-card">
               <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-scale-balanced"></i>
+                <img class="legal-icon" src="assets/icons/scales.svg" alt="" aria-hidden="true">
               </div>
               <div class="stat-value">+1,420</div>
               <div class="stat-label">قضية ناجحة</div>
@@ -167,7 +160,7 @@
 
             <div class="stat-card">
               <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-award"></i>
+                <img class="legal-icon" src="assets/icons/trust.svg" alt="" aria-hidden="true">
               </div>
               <div class="stat-value">+13</div>
               <div class="stat-label">عاماً من الخبرة</div>
@@ -176,7 +169,7 @@
 
             <div class="stat-card">
               <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-shield-halved"></i>
+                <img class="legal-icon" src="assets/icons/shield.svg" alt="" aria-hidden="true">
               </div>
               <div class="stat-value">%99</div>
               <div class="stat-label">رضا العملاء</div>
@@ -185,7 +178,7 @@
 
             <div class="stat-card">
               <div class="stat-icon-wrapper">
-                <i class="fa-regular fa-file-lines"></i>
+                <img class="legal-icon" src="assets/icons/contract.svg" alt="" aria-hidden="true">
               </div>
               <div class="stat-value">+1,200</div>
               <div class="stat-label">توثيق معتمد</div>
@@ -194,7 +187,7 @@
 
             <div class="stat-card">
               <div class="stat-icon-wrapper">
-                <i class="fa-solid fa-gavel"></i>
+                <img class="legal-icon" src="assets/icons/litigation.svg" alt="" aria-hidden="true">
               </div>
               <div class="stat-value">+350</div>
               <div class="stat-label">عقد نشط</div>
@@ -233,7 +226,7 @@
         <!-- Section Header -->
         <div class="services-header-row">
           <div class="sh-icon-box">
-            <i class="fa-solid fa-briefcase"></i>
+            <img class="legal-icon" src="assets/icons/commercial.svg" alt="" aria-hidden="true">
           </div>
           <div class="sh-text">
             <h3 class="sh-title">خدماتنا القانونية</h3>
@@ -242,44 +235,44 @@
         </div>
 
         <!-- 8 Services Buttons Grid (2 Columns x 4 Rows) -->
-        <div class="services-buttons-grid">
-          <button class="svc-btn active" data-slide="0">
-            <div class="svc-btn-icon"><i class="fa-solid fa-building-columns"></i></div>
+        <div class="services-buttons-grid" aria-label="الخدمات القانونية">
+          <button class="svc-btn" data-slide="0">
+            <div class="svc-btn-icon"><img class="legal-icon" src="assets/icons/companies.svg" alt="" aria-hidden="true"></div>
             <span class="svc-btn-text">تأسيس الشركات وحوكمتها</span>
           </button>
           
           <button class="svc-btn" data-slide="1">
-            <div class="svc-btn-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <div class="svc-btn-icon"><img class="legal-icon" src="assets/icons/contract.svg" alt="" aria-hidden="true"></div>
             <span class="svc-btn-text">صياغة ومراجعة العقود</span>
           </button>
 
           <button class="svc-btn" data-slide="2">
-            <div class="svc-btn-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="svc-btn-icon"><img class="legal-icon" src="assets/icons/scales.svg" alt="" aria-hidden="true"></div>
             <span class="svc-btn-text">التقاضي وتمثيل العملاء</span>
           </button>
 
           <button class="svc-btn" data-slide="3">
-            <div class="svc-btn-icon"><i class="fa-regular fa-comment-dots"></i></div>
+            <div class="svc-btn-icon"><img class="legal-icon" src="assets/icons/advice.svg" alt="" aria-hidden="true"></div>
             <span class="svc-btn-text">الاستشارات المستمرة</span>
           </button>
 
           <button class="svc-btn" data-slide="4">
-            <div class="svc-btn-icon"><i class="fa-solid fa-award"></i></div>
+            <div class="svc-btn-icon"><img class="legal-icon" src="assets/icons/shield.svg" alt="" aria-hidden="true"></div>
             <span class="svc-btn-text">الملكية الفكرية</span>
           </button>
 
           <button class="svc-btn" data-slide="5">
-            <div class="svc-btn-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="svc-btn-icon"><svg class="legal-icon" aria-hidden="true"><use href="assets/icons/display.svg#people"></use></svg></div>
             <span class="svc-btn-text">تصفية التركات وقسمتها</span>
           </button>
 
           <button class="svc-btn" data-slide="6">
-            <div class="svc-btn-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <div class="svc-btn-icon"><svg class="legal-icon" aria-hidden="true"><use href="assets/icons/display.svg#money"></use></svg></div>
             <span class="svc-btn-text">تحصيل الديون</span>
           </button>
 
           <button class="svc-btn" data-slide="7">
-            <div class="svc-btn-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="svc-btn-icon"><img class="legal-icon" src="assets/icons/labor.svg" alt="" aria-hidden="true"></div>
             <span class="svc-btn-text">القضايا العمالية</span>
           </button>
         </div>
@@ -294,7 +287,7 @@
           <div class="contact-card-inner">
             <div class="contact-text-side">
               <div class="ct-header">
-                <i class="fa-solid fa-qrcode text-gold"></i>
+                <svg class="legal-icon text-gold" aria-hidden="true"><use href="assets/icons/display.svg#qr"></use></svg>
                 <h4 class="ct-title">تواصل معنا</h4>
               </div>
               <p class="ct-instruction">امسح الكود للتواصل الفوري</p>
@@ -315,14 +308,14 @@
 
         <!-- Office Hours Bar -->
         <div class="office-hours-bar">
-          <i class="fa-regular fa-clock text-gold"></i>
+          <svg class="legal-icon text-gold" aria-hidden="true"><use href="assets/icons/display.svg#clock"></use></svg>
           <span>دوامنا: الصباح من 8:00 إلى 12:00 | المساء من 4:00 إلى 10:00 (الجمعة إجازة)</span>
         </div>
 
         <!-- Reception Features Grid (استغلال المساحة السفلية) -->
         <div class="reception-features-grid">
           <div class="rf-card">
-            <div class="rf-icon"><i class="fa-solid fa-stamp"></i></div>
+            <div class="rf-icon"><img class="legal-icon" src="assets/icons/stamp.svg" alt="" aria-hidden="true"></div>
             <div class="rf-text">
               <strong>توثيق عدلي فوري</strong>
               <span>إصدار وكالات وإفراغات معتمدة في دقائق</span>
@@ -330,7 +323,7 @@
           </div>
 
           <div class="rf-card">
-            <div class="rf-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="rf-icon"><img class="legal-icon" src="assets/icons/shield.svg" alt="" aria-hidden="true"></div>
             <div class="rf-text">
               <strong>خصوصية وسرية تامة</strong>
               <span>جلسات استشارية مستقلة في غرف مخصصة</span>
@@ -338,7 +331,7 @@
           </div>
 
           <div class="rf-card">
-            <div class="rf-icon"><i class="fa-solid fa-headset"></i></div>
+            <div class="rf-icon"><svg class="legal-icon" aria-hidden="true"><use href="assets/icons/display.svg#headset"></use></svg></div>
             <div class="rf-text">
               <strong>فريق الاستقبال في خدمتكم</strong>
               <span>تفضل بطلب المساعدة من المستشار المناوب</span>
@@ -346,7 +339,7 @@
           </div>
 
           <div class="rf-card">
-            <div class="rf-icon"><i class="fa-solid fa-wifi"></i></div>
+            <div class="rf-icon"><svg class="legal-icon" aria-hidden="true"><use href="assets/icons/display.svg#wifi"></use></svg></div>
             <div class="rf-text">
               <strong>ضيافة وشبكة ضيوف</strong>
               <span>شبكة إنترنت مجانية وسريعة متاحة للزوار</span>
@@ -362,17 +355,17 @@
     <footer class="bottom-news-ticker">
       <!-- Right Gold Solid Block -->
       <div class="ticker-gold-header">
-        <i class="fa-solid fa-tower-broadcast"></i>
+        <svg class="legal-icon" aria-hidden="true"><use href="assets/icons/display.svg#broadcast"></use></svg>
         <span>آخر الأخبار والمستجدات</span>
       </div>
 
       <!-- Scrolling Marquee Text -->
       <div class="ticker-scroll-window">
         <div class="ticker-scroll-track" id="tickerScrollTrack">
-          <span class="t-msg"><i class="fa-solid fa-scale-balanced text-gold"></i> مرحباً بكم في المقر الرئيسي لشركة حجاج عبد الرحمن الضويحي للمحاماة والاستشارات القانونية والتوثيق.</span>
-          <span class="t-msg"><i class="fa-solid fa-stamp text-gold"></i> قسم التوثيق العدلي المعتمد متاح الآن لخدمتكم الفورية وإصدار الوكالات والإفراغات فورياً دون الحاجة لمراجعة كتابات العدل.</span>
-          <span class="t-msg"><i class="fa-solid fa-clock text-gold"></i> أوقات الدوام الرسمي: الفترة الصباحية من 8:00 ص إلى 12:00 م | المسائية من 4:00 م إلى 10:00 م.</span>
-          <span class="t-msg"><i class="fa-solid fa-qrcode text-gold"></i> يمكنكم مسح رمز الاستجابة السريع (QR) بهاتفكم لحجز موعد استشارة والتواصل المباشر مع المستشار المختص.</span>
+          <span class="t-msg"><img class="legal-icon text-gold" src="assets/icons/scales.svg" alt="" aria-hidden="true"> مرحباً بكم في المقر الرئيسي لشركة حجاج عبد الرحمن الضويحي للمحاماة والاستشارات القانونية والتوثيق.</span>
+          <span class="t-msg"><img class="legal-icon text-gold" src="assets/icons/stamp.svg" alt="" aria-hidden="true"> قسم التوثيق العدلي المعتمد متاح الآن لخدمتكم الفورية وإصدار الوكالات والإفراغات فورياً دون الحاجة لمراجعة كتابات العدل.</span>
+          <span class="t-msg"><svg class="legal-icon text-gold" aria-hidden="true"><use href="assets/icons/display.svg#clock"></use></svg> أوقات الدوام الرسمي: الفترة الصباحية من 8:00 ص إلى 12:00 م | المسائية من 4:00 م إلى 10:00 م.</span>
+          <span class="t-msg"><svg class="legal-icon text-gold" aria-hidden="true"><use href="assets/icons/display.svg#qr"></use></svg> يمكنكم مسح رمز الاستجابة السريع (QR) بهاتفكم لحجز موعد استشارة والتواصل المباشر مع المستشار المختص.</span>
         </div>
       </div>
 
@@ -385,6 +378,9 @@
 
   </div>
 
-  <script src="app.js"></script>
+  <div class="video-takeover" aria-hidden="true">
+    <video id="screen-video" playsinline muted preload="none"></video>
+  </div>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
