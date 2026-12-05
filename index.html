@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حجاج عبدالرحمن الضويحي | للمحاماة والاستشارات القانونية</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo-square-dark.png">
+  
+  <!-- Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="screen-layout">
+    
+    <!-- ================= TOP HEADER (RTL: Right is Logo, Left is Clock & Voice) ================= -->
+    <header class="top-header">
+      
+      <!-- 1. RIGHT: Main Logo & Firm Name -->
+      <div class="header-brand-group">
+        <div class="brand-logo-frame">
+          <img src="assets/logo-square-dark.png" alt="شعار حجاج الضويحي" class="brand-logo-img">
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-main-title">حجاج عبدالرحمن الضويحي</h1>
+          <h2 class="brand-sub-title">للمحاماة والاستشارات القانونية</h2>
+        </div>
+      </div>
+
+      <!-- 2. CENTER: Scales of justice & title -->
+      <div class="header-center-emblem">
+        <div class="emblem-icon">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+        <span class="emblem-title">والقانون</span>
+      </div>
+
+      <!-- 3. LEFT: Voice Control + Clock & Hijri/Gregorian Date -->
+      <div class="header-left-group">
+        <!-- Voice Toggle Button -->
+        <button id="voiceToggleBtn" class="voice-toggle-btn active" title="تشغيل / كتم الصوت الناطق">
+          <div class="sound-wave" id="soundWave">
+            <span></span><span></span><span></span>
+          </div>
+          <i class="fa-solid fa-volume-high" id="voiceIcon"></i>
+          <span id="voiceText">الصوت الرسمي: مفعّل</span>
+        </button>
+
+        <!-- Clock Box -->
+        <div class="header-clock-box">
+          <div class="date-block">
+            <span id="hijriDateDisplay" class="hijri-text">28 جمادى الأولى 1448 هـ</span>
+            <span id="gregorianDateDisplay" class="greg-text">الأحد، 8 نوفمبر 2026 م</span>
+          </div>
+          <div class="time-block">
+            <span id="clockDisplay" class="clock-num">10:23:44 ص</span>
+            <i class="fa-regular fa-clock text-gold clock-icon"></i>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- ================= MAIN BODY SPLIT (RTL: Right is Hero Card 62%, Left is Services 38%) ================= -->
+    <main class="main-body-grid">
+      
+      <!-- ============ RIGHT COLUMN: HERO SHOWCASE (62%) ============ -->
+      <section class="right-panel">
+        
+        <!-- Main Card Container -->
+        <div class="hero-showcase-card">
+          
+          <!-- Top Row inside Card: Dots indicator on Left, Badge on Right -->
+          <div class="card-top-bar">
+            <div class="excellence-pill">
+              <i class="fa-solid fa-certificate text-gold"></i>
+              <span>11 / 7 — الريادة والتميز في سلك المحاماة</span>
+            </div>
+
+            <div class="carousel-dots-group" id="carouselDots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot bar-active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <!-- Big Title Section -->
+          <div class="card-brand-headline">
+            <div class="title-briefcase-icon">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h2 class="hero-gold-title" id="slideMainTitle">مجتمع حجاج القانوني</h2>
+          </div>
+          
+          <div class="sub-emblem-row">
+            <i class="fa-solid fa-scale-balanced subtle-scale"></i>
+          </div>
+
+          <!-- Specialty Label -->
+          <div class="specialty-label-row">
+            <i class="fa-solid fa-book-open"></i>
+            <span id="slideCategoryLabel">مجالات التخصص</span>
+          </div>
+
+          <!-- Big Bold Topic Title -->
+          <h3 class="topic-bold-title" id="slideTopicTitle">تغطية قانونية شاملة</h3>
+
+          <!-- Bullet Points List -->
+          <div class="bullet-points-list" id="slideBulletsList">
+            <div class="bullet-item">
+              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <div class="bullet-text">
+                <strong>التمثيل القضائي والمرافعة:</strong> الترافع والدفاع أمام المحاكم التجارية والعمالية والعامة والإدارية والاستئناف.
+              </div>
+            </div>
+
+            <div class="bullet-item">
+              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <div class="bullet-text">
+                <strong>خدمات التوثيق والإفراغ العقاري:</strong> إصدار الوكالات وتوثيق عقود الشركات والإفراغات فورياً بشكل مرخص.
+              </div>
+            </div>
+
+            <div class="bullet-item">
+              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <div class="bullet-text">
+                <strong>تحصيل الديون والائتمان:</strong> متابعة المطالبات المالية والتنفيذ القضائي لتحصيل مستحقات الشركات والأفراد بحزم.
+              </div>
+            </div>
+
+            <div class="bullet-item">
+              <i class="fa-regular fa-circle-check bullet-check"></i>
+              <div class="bullet-text">
+                <strong>صياغة ومراجعة العقود:</strong> كتابة وتدقيق عقود الشركات والعقود المدنية والتجارية والعمالية وسد الثغرات القانونية.
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Statistics Bottom Bar -->
+          <div class="stats-counter-row">
+            
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div class="stat-value">+1,420</div>
+              <div class="stat-label">قضية ناجحة</div>
+              <div class="stat-sublabel">في مختلف المحاكم</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div class="stat-value">+13</div>
+              <div class="stat-label">عاماً من الخبرة</div>
+              <div class="stat-sublabel">عمل مهني واستشاري</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="stat-value">%99</div>
+              <div class="stat-label">رضا العملاء</div>
+              <div class="stat-sublabel">سرية وأمان تام</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fa-regular fa-file-lines"></i>
+              </div>
+              <div class="stat-value">+1,200</div>
+              <div class="stat-label">توثيق معتمد</div>
+              <div class="stat-sublabel">برعاية وزارة العدل</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fa-solid fa-gavel"></i>
+              </div>
+              <div class="stat-value">+350</div>
+              <div class="stat-label">عقد نشط</div>
+              <div class="stat-sublabel">تحت الإشراف المباشر</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Accreditations & Licenses Footer Line -->
+        <div class="accreditations-footer-line">
+          <span class="acc-title">الاعتمادات والتراخيص الرسمية:</span>
+          
+          <div class="acc-pill">
+            <span class="yellow-dot"></span>
+            <span>ترخيص وزارة العدل (11/031)</span>
+          </div>
+
+          <div class="acc-pill">
+            <span class="yellow-dot"></span>
+            <span>عضوية الهيئة السعودية للمحامين (147901)</span>
+          </div>
+
+          <div class="acc-pill">
+            <span class="yellow-dot"></span>
+            <span>توثيق رسمي وعقود معتمدة (101 04 80200)</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============ LEFT COLUMN: SERVICES & CONTACT & RECEPTION HIGHLIGHTS (38%) ============ -->
+      <aside class="left-panel">
+        
+        <!-- Section Header -->
+        <div class="services-header-row">
+          <div class="sh-icon-box">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <div class="sh-text">
+            <h3 class="sh-title">خدماتنا القانونية</h3>
+            <span class="sh-count">8 خدمات متخصصة</span>
+          </div>
+        </div>
+
+        <!-- 8 Services Buttons Grid (2 Columns x 4 Rows) -->
+        <div class="services-buttons-grid">
+          <button class="svc-btn active" data-slide="0">
+            <div class="svc-btn-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <span class="svc-btn-text">تأسيس الشركات وحوكمتها</span>
+          </button>
+          
+          <button class="svc-btn" data-slide="1">
+            <div class="svc-btn-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <span class="svc-btn-text">صياغة ومراجعة العقود</span>
+          </button>
+
+          <button class="svc-btn" data-slide="2">
+            <div class="svc-btn-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <span class="svc-btn-text">التقاضي وتمثيل العملاء</span>
+          </button>
+
+          <button class="svc-btn" data-slide="3">
+            <div class="svc-btn-icon"><i class="fa-regular fa-comment-dots"></i></div>
+            <span class="svc-btn-text">الاستشارات المستمرة</span>
+          </button>
+
+          <button class="svc-btn" data-slide="4">
+            <div class="svc-btn-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="svc-btn-text">الملكية الفكرية</span>
+          </button>
+
+          <button class="svc-btn" data-slide="5">
+            <div class="svc-btn-icon"><i class="fa-solid fa-users"></i></div>
+            <span class="svc-btn-text">تصفية التركات وقسمتها</span>
+          </button>
+
+          <button class="svc-btn" data-slide="6">
+            <div class="svc-btn-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <span class="svc-btn-text">تحصيل الديون</span>
+          </button>
+
+          <button class="svc-btn" data-slide="7">
+            <div class="svc-btn-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <span class="svc-btn-text">القضايا العمالية</span>
+          </button>
+        </div>
+
+        <!-- Contact Box with Golden Brackets -->
+        <div class="contact-card-brackets">
+          <div class="bracket corner-tl"></div>
+          <div class="bracket corner-tr"></div>
+          <div class="bracket corner-bl"></div>
+          <div class="bracket corner-br"></div>
+
+          <div class="contact-card-inner">
+            <div class="contact-text-side">
+              <div class="ct-header">
+                <i class="fa-solid fa-qrcode text-gold"></i>
+                <h4 class="ct-title">تواصل معنا</h4>
+              </div>
+              <p class="ct-instruction">امسح الكود للتواصل الفوري</p>
+              <p class="ct-channels">واتساب • تويتر • سناب</p>
+              <div class="ct-badge">
+                <span class="green-indicator"></span>
+                <span>متاح الآن للخدمة</span>
+              </div>
+            </div>
+
+            <div class="contact-qr-side">
+              <div class="qr-white-card">
+                <img src="assets/qr-code.png" alt="باركود التواصل" class="qr-img">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Office Hours Bar -->
+        <div class="office-hours-bar">
+          <i class="fa-regular fa-clock text-gold"></i>
+          <span>دوامنا: الصباح من 8:00 إلى 12:00 | المساء من 4:00 إلى 10:00 (الجمعة إجازة)</span>
+        </div>
+
+        <!-- Reception Features Grid (استغلال المساحة السفلية) -->
+        <div class="reception-features-grid">
+          <div class="rf-card">
+            <div class="rf-icon"><i class="fa-solid fa-stamp"></i></div>
+            <div class="rf-text">
+              <strong>توثيق عدلي فوري</strong>
+              <span>إصدار وكالات وإفراغات معتمدة في دقائق</span>
+            </div>
+          </div>
+
+          <div class="rf-card">
+            <div class="rf-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="rf-text">
+              <strong>خصوصية وسرية تامة</strong>
+              <span>جلسات استشارية مستقلة في غرف مخصصة</span>
+            </div>
+          </div>
+
+          <div class="rf-card">
+            <div class="rf-icon"><i class="fa-solid fa-headset"></i></div>
+            <div class="rf-text">
+              <strong>فريق الاستقبال في خدمتكم</strong>
+              <span>تفضل بطلب المساعدة من المستشار المناوب</span>
+            </div>
+          </div>
+
+          <div class="rf-card">
+            <div class="rf-icon"><i class="fa-solid fa-wifi"></i></div>
+            <div class="rf-text">
+              <strong>ضيافة وشبكة ضيوف</strong>
+              <span>شبكة إنترنت مجانية وسريعة متاحة للزوار</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- ================= BOTTOM NEWS TICKER (RTL: Gold Header on Right, Live on Left) ================= -->
+    <footer class="bottom-news-ticker">
+      <!-- Right Gold Solid Block -->
+      <div class="ticker-gold-header">
+        <i class="fa-solid fa-tower-broadcast"></i>
+        <span>آخر الأخبار والمستجدات</span>
+      </div>
+
+      <!-- Scrolling Marquee Text -->
+      <div class="ticker-scroll-window">
+        <div class="ticker-scroll-track" id="tickerScrollTrack">
+          <span class="t-msg"><i class="fa-solid fa-scale-balanced text-gold"></i> مرحباً بكم في المقر الرئيسي لشركة حجاج عبد الرحمن الضويحي للمحاماة والاستشارات القانونية والتوثيق.</span>
+          <span class="t-msg"><i class="fa-solid fa-stamp text-gold"></i> قسم التوثيق العدلي المعتمد متاح الآن لخدمتكم الفورية وإصدار الوكالات والإفراغات فورياً دون الحاجة لمراجعة كتابات العدل.</span>
+          <span class="t-msg"><i class="fa-solid fa-clock text-gold"></i> أوقات الدوام الرسمي: الفترة الصباحية من 8:00 ص إلى 12:00 م | المسائية من 4:00 م إلى 10:00 م.</span>
+          <span class="t-msg"><i class="fa-solid fa-qrcode text-gold"></i> يمكنكم مسح رمز الاستجابة السريع (QR) بهاتفكم لحجز موعد استشارة والتواصل المباشر مع المستشار المختص.</span>
+        </div>
+      </div>
+
+      <!-- Left Live Indicator -->
+      <div class="ticker-live-status">
+        <span class="live-pulse-dot"></span>
+        <span>بث مباشر</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
